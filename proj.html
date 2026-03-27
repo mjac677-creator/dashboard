@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aisha1  Dash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    <style>
+        :root {
+            --bg-body: #0a0b10;
+            --bg-sidebar: #12141d;
+            --accent: #4318ff;
+            --card-off: #1b1e29;
+            --card-on: linear-gradient(135deg, #4318ff 0%, #7e57ff 100%);
+            --text-white: #ffffff;
+            --text-muted: #707eae;
+            --success: #05cd99;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-white); overflow-x: hidden; }
+        .container { display: flex; min-height: 100vh; }
+
+        /* Sidebar */
+        .sidebar { width: 260px; background: var(--bg-sidebar); padding: 2rem; display: flex; flex-direction: column; }
+        .logo { font-size: 1.6rem; font-weight: 800; color: var(--accent); margin-bottom: 3rem; display: flex; align-items: center; gap: 12px; }
+        .sidebar nav a { display: flex; align-items: center; gap: 15px; padding: 1.2rem; color: var(--text-muted); text-decoration: none; border-radius: 15px; transition: 0.3s; margin-bottom: 0.5rem; }
+        .sidebar nav a.active { background: rgba(67, 24, 255, 0.1); color: var(--accent); }
+
+        /* Main Content */
+        .main-content { flex: 1; padding: 2.5rem; }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
+        .user-info { display: flex; align-items: center; gap: 15px; background: var(--bg-sidebar); padding: 8px 20px; border-radius: 30px; }
+
+        /* Grid */
+        .appliance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; }
+
+        /* Card Styling */
+        .card { 
+            background: var(--card-off); 
+            padding: 1.8rem; 
+            border-radius: 28px; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .card.active { background: var(--card-on); transform: scale(1.05); box-shadow: 0 20px 40px rgba(67, 24, 255, 0.3); border: none; }
+
+        .card-top { display: flex; justify-content: space-between; margin-bottom: 2.5rem; align-items: center; }
+        .card-top i { font-size: 1.8rem; color: var(--accent); }
+        .card.active .card-top i { color: white; }
+
+        /* Switch UI */
+        .switch { position: relative; width: 44px; height: 22px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #2d3246; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background: var(--success); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        .card h4 { font-size: 1.1rem; margin-bottom: 8px; font-weight: 600; }
+        .status-text { font-size: 0.85rem; color: var(--text-muted); }
+        .card.active .status-text { color: rgba(255,255,255,0.8); }
+
+        @media (max-width: 768px) { .container { flex-direction: column; } .sidebar { width: 100%; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <aside class="sidebar">
+        <div class="logo"><i class="fas fa-bolt-lightning"></i> <span>SmartHome</span></div>
+        <nav>
+            <a href="#" class="active"><i class="fas fa-columns"></i> Dashboard</a>
+            <a href="#"><i class="fas fa-video"></i> Security</a>
+            <a href="#"><i class="fas fa-chart-line"></i> Analytics</a>
+            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Hello, Anna!</h1>
+                <p style="color: var(--text-muted)">Welcome back to your smart home.</p>
+            </div>
+            <div class="user-info">
+                <span id="clock" style="font-weight: bold; margin-right: 15px; color: var(--success)"></span>
+                <img src="https://ui-avatars.com" style="width: 35px; border-radius: 50%">
+            </div>
+        </header>
+
+        <div class="appliance-grid">
+            <!-- 10 Devices -->
+            <div class="card" onclick="toggleDevice(this, 'light')"><div class="card-top"><i class="fas fa-lightbulb"></i><label class="switch"><input type="checkbox"><span class="slider"></span></label></div><h4>Smart LEDs</h4><p class="status-text">Status: OFF</p></div>
+            
+            <div class="card" onclick="toggleDevice(this, 'ac')"><div class="card-top"><i class="fas fa-snowflake"></i><label class="switch"><input type="checkbox"><span class="slider"></span></label></div><h4>Air Condition</h4><p class="status-text">Status: OFF</p></div>
+            
+            <div class="card" onclick="toggleDevice(this, 'fridge')"><div class="card-top"><i class="fas fa-refrigerator"></i><label class="switch"><input type="checkbox"><span class="slider"></span></label></div><h4>Smart Fridge</h4><p class="status-text">Status: OFF</p></div>
+            
+            <div class="card" onclick="toggleDevice(this, 'tv')"><div class="card-top"><i class="fas fa-tv"></i><label class="switch"><input type="checkbox"><span class="slider"></span></label></div><h4>Smart TV</h4><p class="status-text">Status: OFF</p></div>
+            
+            <div class="card" onclick="toggleDevice(this, 'radio')"><div class="card-top"><i class="fas fa-radio"></i><label class="switch"><input type="checkbox"><span class="slider"></span></label></div><h4>Radio System</h4><p class="status-text">Status: OFF</p></div>
+            
+            <div class="card" onclick="toggleDevice(this, 'camera')"><div class="card-top"><i class="fas fa-video"></i><label class="switch"><input type="checkbox"><span class="slider"></span></label></div><h4>CCTV Camera</h4><p class="status-text">Status: OFF</p></div>
+            
+            <div class="card" onclick="toggleDevice(this, 'door')"><div class="card-top"><i class="fas fa-door-closed"></i><label class="switch"><input type="checkbox"><span class="slider"></span></label></div><h4>Main Door</h4><p class="status-text">Status: LOCKED</p></div>
+            
+            <div class="card" onclick="toggleDevice(this, 'kettle')"><div class="card-top"><i class="fas fa-mug-hot"></i><label class="switch"><input type="checkbox"><span class="slider"></span></label></div><h4>Smart Kettle</h4><p class="status-text">Status: OFF</p></div>
+            
+            <div class="card" onclick="toggleDevice(this, 'wash')"><div class="card-top"><i class="fas fa-soap"></i><label class="switch"><input type="checkbox"><span class="slider"></span></label></div><h4>Washing Machine</h4><p class="status-text">Status: OFF</p></div>
+            
+            <div class="card" onclick="toggleDevice(this, 'router')"><div class="card-top"><i class="fas fa-wifi"></i><label class="switch"><input type="checkbox"><span class="slider"></span></label></div><h4>Wi-Fi Router</h4><p class="status-text">Status: OFF</p></div>
+        </div>
+    </main>
+</div>
+
+<script>
+    // 1. Audio System (Sounds)
+    const onSound = new Audio('https://assets.mixkit.co'); 
+    const offSound = new Audio('https://assets.mixkit.co');
+
+    function toggleDevice(card, type) {
+        const checkbox = card.querySelector('input');
+        const status = card.querySelector('.status-text');
+        
+        // Guhindura switch (Toggle)
+        checkbox.checked = !checkbox.checked;
+
+        if (checkbox.checked) {
+            card.classList.add('active');
+            status.innerText = (type === 'door') ? "Status: UNLOCKED" : "Status: ON";
+            onSound.play(); // Sound ya ON
+        } else {
+            card.classList.remove('active');
+            status.innerText = (type === 'door') ? "Status: LOCKED" : "Status: OFF";
+            offSound.play(); // Sound ya OFF
+        }
+    }
+
+    // 2. Clock Update
+    function updateClock() {
+        const now = new Date();
+        document.getElementById('clock').innerText = now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
+
+</body>
+</html>
